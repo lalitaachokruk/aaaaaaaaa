@@ -11,7 +11,6 @@
     <meta name="robots" content="index, follow">
     
     <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600&display=swap" rel="stylesheet">
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.5/dist/JsBarcode.all.min.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
@@ -117,9 +116,19 @@
         .credit-footer { width: 100%; text-align: center; padding: 15px 10px 25px; color: var(--text-muted); font-size: 0.85rem; }
         .credit-footer b { color: var(--primary-blue); font-weight: 500; }
 
-        /* ปุ่มคู่มือดีไซน์ใหม่ สี Teal */
-        #floating-manual-btn { position: fixed; bottom: 25px; right: 25px; z-index: 999; background-color: #319795; color: white; border: none; border-radius: 50%; width: 55px; height: 55px; font-size: 1.4rem; cursor: pointer; box-shadow: 0 4px 15px rgba(0,0,0,0.2); display: flex; align-items: center; justify-content: center; transition: 0.3s; }
-        #floating-manual-btn:hover { background-color: #234e52; transform: scale(1.05); }
+                /* ปุ่มคู่มือสไตล์มินิมอล เข้าชุดกับแถบด้านบน */
+        #floating-manual-btn {
+            position: fixed; bottom: 22px; right: 24px; z-index: 999;
+            background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(10px);
+            color: #475569; border: 1px solid #E2E8F0; border-radius: 999px;
+            padding: 9px 16px; font-size: 0.88rem; font-weight: 500;
+            cursor: pointer; box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+            display: inline-flex; align-items: center; gap: 7px; transition: all 0.2s ease;
+        }
+        #floating-manual-btn:hover {
+            background: #0F172A; color: #FFFFFF; border-color: #0F172A;
+            transform: translateY(-2px); box-shadow: 0 8px 20px rgba(15, 23, 42, 0.14);
+        }
 
         @media (max-width: 1180px) {
             .admin-sidebar { width: 220px; }
@@ -551,15 +560,136 @@
             .q-total-num { font-size: 2.1rem; }
             .q-meta-right .hide-md { display: none; }
         }
-        @media (max-width: 900px) {
+                @media (max-width: 900px) {
             .pos-navbar-modern { display: flex; justify-content: space-between; flex-wrap: wrap; height: auto; padding: 10px 14px; }
             .pos-set-grid { grid-template-columns: 1fr; }
         }
+
+        /* ==========================================
+           [ปรับปรุงรอบ 2] หน้าล็อกอินแนวนอน + Classic POS เต็มตา + แท็บย่อยตั้งค่า
+        ========================================== */
+        body.in-quick-pos #floating-manual-btn {
+            left: 20px; right: auto; bottom: 14px;
+            padding: 7px 13px; width: auto; height: auto; font-size: 0.82rem;
+        }
+
+        /* หน้าล็อกอินแนวนอน 2 ฝั่ง (กว้างสมส่วน ไม่สูงเก้งก้าง) */
+        .pos-login-backdrop {
+            position: fixed; inset: 0; z-index: 1000;
+            background: rgba(241, 245, 249, 0.86);
+            backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+            display: flex; justify-content: center; align-items: center; padding: 20px;
+        }
+        .pos-login-card {
+            width: 100%; max-width: 740px;
+            background: #FFFFFF; border-radius: 20px;
+            border: 1px solid #E2E8F0;
+            box-shadow: 0 24px 60px rgba(15, 23, 42, 0.09);
+            display: grid; grid-template-columns: 290px 1fr;
+            overflow: hidden;
+        }
+        .pos-login-brand {
+            background: linear-gradient(160deg, #F8FAFC 0%, #EFF6FF 100%);
+            border-right: 1px solid #E2E8F0;
+            padding: 36px 28px;
+            display: flex; flex-direction: column; justify-content: space-between; align-items: center; text-align: center;
+        }
+        .pos-login-crest {
+            width: 78px; height: 78px; border-radius: 18px;
+            background: #FFFFFF; border: 1px solid #E2E8F0;
+            box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+            display: flex; align-items: center; justify-content: center; padding: 8px; margin-bottom: 16px;
+        }
+        .pos-login-crest img { width: 100%; height: 100%; object-fit: contain; }
+        .pos-login-form {
+            padding: 36px 38px;
+            display: flex; flex-direction: column; justify-content: center;
+        }
+        .pos-login-field { margin-bottom: 18px; text-align: left; }
+        .pos-login-field label { display: block; font-size: 0.85rem; color: #475569; margin-bottom: 7px; font-weight: 500; }
+        .pos-login-input-wrap { position: relative; }
+        .pos-login-input-icon {
+            position: absolute; left: 13px; top: 50%; transform: translateY(-50%);
+            color: #94A3B8; display: flex; pointer-events: none;
+        }
+        .pos-login-input {
+            width: 100%; padding: 11px 42px 11px 40px;
+            border: 1.5px solid #E2E8F0; border-radius: 10px;
+            background: #F8FAFC; color: #0F172A; font-size: 0.96rem;
+            outline: none; transition: 0.2s;
+        }
+        .pos-login-input:focus {
+            background: #FFFFFF; border-color: var(--pos-blue);
+            box-shadow: 0 0 0 3px rgba(43, 108, 176, 0.12);
+        }
+        .pos-login-submit {
+            width: 100%; margin-top: 6px; padding: 12px 16px;
+            background: var(--pos-navy); color: #FFFFFF;
+            border: none; border-radius: 10px; font-size: 1rem; font-weight: 500;
+            cursor: pointer; display: flex; justify-content: center; align-items: center; gap: 8px;
+            transition: 0.2s;
+        }
+        .pos-login-submit:hover { background: #102442; transform: translateY(-1px); }
+
+        @media (max-width: 720px) {
+            .pos-login-card { grid-template-columns: 1fr; max-width: 420px; }
+            .pos-login-brand { border-right: none; border-bottom: 1px solid #E2E8F0; padding: 24px 20px; }
+            .pos-login-form { padding: 26px 24px; }
+        }
+
+        /* ปรับหน้า POS โหมดปกติให้เต็มตา สมดุล ไม่โล่งเกินไป */
+        #pos-view-classic .pos-container {
+            max-width: 940px;
+            margin-top: 20px;
+            padding: 0 24px;
+        }
+        .classic-status-strip {
+            display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+            margin-bottom: 14px;
+        }
+        .classic-mini-card {
+            background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 12px;
+            padding: 12px 16px; display: flex; align-items: center; justify-content: space-between;
+            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.02);
+        }
+        .classic-mini-label { font-size: 0.78rem; color: #64748B; }
+        .classic-mini-val { font-size: 1rem; font-weight: 600; color: #0F172A; margin-top: 2px; }
+        #pos-view-classic .pos-card {
+            border: 1px solid #E2E8F0;
+            border-radius: 16px;
+            box-shadow: 0 6px 24px rgba(15, 23, 42, 0.04);
+            padding: 24px 28px;
+        }
+        @media (max-width: 767px) {
+            .classic-status-strip { grid-template-columns: 1fr; }
+        }
+
+        /* แท็บย่อยภายในหน้าตั้งค่าระบบ (แยกตั้งค่า POS ใหม่ กับ ตั้งค่าทั่วไปเดิม) */
+        .settings-subtabs {
+            display: inline-flex; gap: 6px;
+            background: #EEF2F6; padding: 5px; border-radius: 12px;
+            border: 1px solid #E2E8F0; margin-bottom: 20px;
+        }
+        .settings-subtab-btn {
+            border: none; background: transparent; color: #64748B;
+            padding: 9px 18px; border-radius: 9px; font-size: 0.94rem; font-weight: 500;
+            cursor: pointer; transition: 0.2s; display: inline-flex; align-items: center; gap: 7px;
+        }
+        .settings-subtab-btn:hover { color: #0F172A; }
+        .settings-subtab-btn.active {
+            background: #FFFFFF; color: var(--pos-navy);
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.07);
+        }
+        .settings-subpane { display: none; }
+        .settings-subpane.active { display: block; }
     </style>
 </head>
 <body>
 
-    <button id="floating-manual-btn" onclick="window.showUserManual()">📖</button>
+       <button id="floating-manual-btn" onclick="window.showUserManual()" title="คู่มือการใช้งาน">
+        <svg class="pos-icon" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+        <span>คู่มือ</span>
+    </button>
 
         <div id="pos-section">
         <!-- แถบหัวเว็บใหม่แบบ 3 โซน พร้อมแคปซูลสลับโหมดตรงกลาง -->
@@ -594,19 +724,47 @@
             </div>
         </header>
 
-        <!-- แท็บที่ 1: โหมดปกติ (คงหน้าตาและ ID เดิมครบทุกตัว) -->
+                <!-- แท็บที่ 1: โหมดปกติ (ขยายกว้าง + แถบสถานะด้านบนให้สมดุลไม่โล่ง) -->
         <div id="pos-view-classic" class="pos-view-pane active">
             <main class="pos-container">
+                <!-- แถบสถานะด้านบน (ผู้ขาย / ยอดขายรอบนี้ / ปุ่มลัดขาจร) -->
+                <div class="classic-status-strip">
+                    <div class="classic-mini-card">
+                        <div>
+                            <div class="classic-mini-label">ผู้ทำรายการ</div>
+                            <div class="classic-mini-val" id="c-cashier-name">เจ้าหน้าที่</div>
+                        </div>
+                        <svg class="pos-icon" style="width:20px; height:20px; color:#94A3B8;" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                    </div>
+                    <div class="classic-mini-card">
+                        <div>
+                            <div class="classic-mini-label">ยอดขายรอบนี้ (<span id="c-today-count">0</span> บิล)</div>
+                            <div class="classic-mini-val" style="color:var(--pos-green);" id="c-today-sales">฿0.00</div>
+                        </div>
+                        <svg class="pos-icon" style="width:20px; height:20px; color:#16A34A;" viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                    </div>
+                    <div class="classic-mini-card" id="c-guest-card">
+                        <div>
+                            <div class="classic-mini-label">ลูกค้าทั่วไป</div>
+                            <div class="classic-mini-val" style="font-size:0.88rem; color:var(--pos-muted);">กดเลือกได้ทันที</div>
+                        </div>
+                        <button class="q-btn" onclick="qSelectMember('0000')">👤 ขาจร (0000)</button>
+                    </div>
+                </div>
+
                 <div class="pos-card">
                     <div class="date-selector">
-                        <label>📅 วันที่บันทึกรายการ:</label>
+                        <label style="display:flex; align-items:center; gap:7px; color:var(--pos-muted);">
+                            <svg class="pos-icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                            วันที่บันทึกรายการ:
+                        </label>
                         <input type="date" id="transaction-date" onchange="syncPosDate(this.value)">
                         <span id="pos-clock" class="pos-clock"></span>
                     </div>
 
                     <div class="input-group">
                         <label id="label-student-id">1. พิมพ์ / สแกน รหัสนักเรียน (4 หลัก)</label>
-                        <input type="text" id="input-student-id" class="pos-input" placeholder="ระบุรหัสแล้วกด Enter..." autofocus autocomplete="off">
+                        <input type="text" id="input-student-id" class="pos-input" placeholder="ระบุรหัส (เช่น 0001, 1) แล้วกด Enter..." autofocus autocomplete="off">
                     </div>
 
                     <div id="member-display" class="member-alert">
@@ -617,32 +775,32 @@
                     <div class="input-group">
                         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
                             <label id="label-amount" style="color: var(--text-muted); margin: 0; font-weight: 500;">2. รับชำระเงิน</label>
-                            <select id="pos-mode" style="padding: 5px 10px; border-radius: 6px; font-family: 'Kanit'; border: 1px solid var(--secondary-blue); background: #EBF8FF; color: var(--secondary-blue); font-weight: 500; outline: none; cursor: pointer;" onchange="syncPosMode(this.value)">
-                                <option value="cart">🛒 โหมดสแกนบาร์โค้ด (ทีละชิ้น)</option>
-                                <option value="total">📝 โหมดพิมพ์ยอดรวม (พิมพ์ด่วน)</option>
+                            <select id="pos-mode" style="padding: 6px 12px; border-radius: 8px; font-family: 'Kanit'; border: 1px solid var(--pos-blue-border); background: var(--pos-blue-soft); color: var(--pos-navy); font-weight: 500; outline: none; cursor: pointer;" onchange="syncPosMode(this.value)">
+                                <option value="cart">โหมดสแกนบาร์โค้ด (ทีละชิ้น)</option>
+                                <option value="total">โหมดพิมพ์ยอดรวม (พิมพ์ด่วน)</option>
                             </select>
                         </div>
                         <div style="display: flex; gap: 8px; align-items: stretch;">
                             <input type="text" id="input-amount" class="pos-input" placeholder="สแกนราคาสินค้า... (กด Enter ว่างๆ เพื่อจบบิล)" disabled autocomplete="off" style="flex: 1;">
-                            <button id="btn-credit" class="btn-blue" style="font-size: 1.1rem; padding: 0 15px; display: none; background: var(--pos-crimson); white-space: nowrap; flex-shrink: 0; border-radius: 10px;" onclick="checkout(true)">📝 ค้างไว้ก่อน</button>
-                            <button id="btn-checkout" class="btn-blue" style="font-size: 1.1rem; padding: 0 15px; display: none; background: #38A169; white-space: nowrap; flex-shrink: 0; border-radius: 10px;" onclick="checkout(false)">✅ ชำระเงิน</button>
+                            <button id="btn-credit" class="btn-blue" style="font-size: 1.05rem; padding: 0 18px; display: none; background: var(--pos-crimson); white-space: nowrap; flex-shrink: 0; border-radius: 10px;" onclick="checkout(true)">ค้างไว้ก่อน</button>
+                            <button id="btn-checkout" class="btn-blue" style="font-size: 1.05rem; padding: 0 20px; display: none; background: var(--pos-green); white-space: nowrap; flex-shrink: 0; border-radius: 10px;" onclick="checkout(false)">ชำระเงิน</button>
                         </div>
                     </div>
 
-                    <div style="max-height: 220px; overflow-y: auto; border: 1px solid var(--border-color); border-radius: 8px; background: white; position: relative;">
+                    <div style="max-height: 240px; overflow-y: auto; border: 1px solid var(--border-color); border-radius: 10px; background: white; position: relative;">
                         <table class="pos-table" style="margin-top: 0; width: 100%; border-collapse: separate; border-spacing: 0;">
-                            <thead style="position: sticky; top: 0; background: #F7FAFC; z-index: 10; outline: 1px solid var(--border-color);">
+                            <thead style="position: sticky; top: 0; background: #F8FAFC; z-index: 10; outline: 1px solid var(--border-color);">
                                 <tr>
-                                    <th style="padding: 12px 15px; text-align: left; color: var(--text-muted);">รายการสินค้า</th>
-                                    <th class="text-right" style="padding: 12px 15px; color: var(--text-muted);">ราคา (บาท)</th>
-                                    <th style="width: 80px; text-align: center; padding: 12px 15px; color: var(--text-muted);">จัดการ</th>
+                                    <th style="padding: 12px 16px; text-align: left; color: var(--text-muted);">รายการสินค้า</th>
+                                    <th class="text-right" style="padding: 12px 16px; color: var(--text-muted);">ราคา (บาท)</th>
+                                    <th style="width: 80px; text-align: center; padding: 12px 16px; color: var(--text-muted);">จัดการ</th>
                                 </tr>
                             </thead>
                             <tbody id="cart-body"></tbody>
-                            <tfoot style="position: sticky; bottom: 0; background: white; z-index: 10; outline: 1px solid var(--border-color); box-shadow: 0 -3px 6px rgba(0,0,0,0.02);">
+                            <tfoot style="position: sticky; bottom: 0; background: #FAFCFF; z-index: 10; outline: 1px solid var(--border-color);">
                                 <tr>
-                                    <td style="padding: 15px; font-size: 1.2rem; font-weight: 500;">ยอดเงินสุทธิ</td>
-                                    <td class="text-right highlight-price" id="total-price" style="padding: 15px;">0.00</td>
+                                    <td style="padding: 14px 16px; font-size: 1.15rem; font-weight: 500;">ยอดเงินสุทธิ</td>
+                                    <td class="text-right highlight-price" id="total-price" style="padding: 14px 16px;">0.00</td>
                                     <td></td>
                                 </tr>
                             </tfoot>
@@ -795,49 +953,60 @@
         </div>
     </div>
 
-    <div id="pos-login-modal" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(235, 240, 245, 0.85); backdrop-filter: blur(10px); display: flex; justify-content: center; align-items: center; z-index: 1000;">
-        <div class="modal-box" style="background: white; padding: 45px 35px; border-radius: 20px; width: 100%; max-width: 400px; text-align: center; box-shadow: 0 20px 50px rgba(0,0,0,0.08); border: 1px solid rgba(255,255,255,0.5);">
-            
-            <img src="https://www.banhadsompan.ac.th/_files_school/86101511/data/86101511_0_20240629-000624.png" alt="โลโก้" style="height: 75px; margin-bottom: 15px;">
-            <h2 style="color: #2D3748; font-size: 1.5rem; font-weight: 600; margin-bottom: 4px;">สหกรณ์โรงเรียน</h2>
-            <p style="color: #718096; font-size: 0.9rem; margin-bottom: 30px;">School Cooperative Administration</p>
-            
-            <div style="text-align: left; margin-bottom: 20px;">
-                <label style="display: block; font-size: 0.85rem; color: #4A5568; margin-bottom: 8px; font-weight: 500;">ชื่อผู้ทำรายการ (Cashier Name)</label>
-                <div style="position: relative;">
-                    <span style="position: absolute; left: 15px; top: 50%; transform: translateY(-50%); color: #A0AEC0; display: flex;">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
-                    </span>
-                    <input type="text" id="pos-cashier-name" placeholder="ใส่ชื่อผู้ทำรายการ" autocomplete="off" style="text-align: center !important; width: 100%; padding: 12px 45px; border: 1px solid #E2E8F0; border-radius: 10px; outline: none; font-family: 'Kanit'; font-size: 0.95rem; color: #2D3748; box-sizing: border-box; transition: 0.2s;" onfocus="this.style.borderColor='var(--secondary-blue)'; this.style.boxShadow='0 0 0 3px rgba(49, 130, 206, 0.1)'" onblur="this.style.borderColor='#E2E8F0'; this.style.boxShadow='none'">
+        <div id="pos-login-modal" class="pos-login-backdrop">
+        <div class="pos-login-card">
+            <!-- ฝั่งซ้าย: ข้อมูลโรงเรียน & แบรนด์ -->
+            <div class="pos-login-brand">
+                <div style="display:flex; flex-direction:column; align-items:center;">
+                    <div class="pos-login-crest">
+                        <img src="https://www.banhadsompan.ac.th/_files_school/86101511/data/86101511_0_20240629-000624.png" alt="โลโก้">
+                    </div>
+                    <span class="pos-brand-tag" style="margin-bottom:10px;">POS SYSTEM</span>
+                    <h2 style="color: var(--pos-navy); font-size: 1.35rem; font-weight: 600; line-height: 1.3;">สหกรณ์โรงเรียน<br>บ้านหาดส้มแป้น</h2>
+                    <p style="color: var(--pos-muted); font-size: 0.82rem; margin-top: 8px;">School Cooperative Administration</p>
                 </div>
+                <p style="font-size: 0.76rem; color: #94A3B8; line-height: 1.5; margin-top: 20px;">
+                    จัดทำโดย นางสาวลลิตา โชครักษ์<br>ครูโรงเรียนบ้านหาดส้มแป้น
+                </p>
             </div>
-            
-            <div style="text-align: left; margin-bottom: 30px;">
-                <label style="display: block; font-size: 0.85rem; color: #4A5568; margin-bottom: 8px; font-weight: 500;">รหัสผ่าน (Password)</label>
-                <div style="position: relative;">
-                    <span style="position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: #A0AEC0; display: flex;">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
-                    </span>
-                    <input type="password" id="pos-cashier-pwd" placeholder="ใส่รหัสผ่าน" style="width: 100%; padding: 12px 45px 12px 42px; border: 1px solid #E2E8F0; border-radius: 10px; outline: none; font-family: 'Kanit'; font-size: 0.95rem; color: #2D3748; box-sizing: border-box; transition: 0.2s;" onfocus="this.style.borderColor='var(--secondary-blue)'; this.style.boxShadow='0 0 0 3px rgba(49, 130, 206, 0.1)'" onblur="this.style.borderColor='#E2E8F0'; this.style.boxShadow='none'">
-                    <span class="eye-icon" onclick="togglePosPassword()" style="position: absolute; right: 14px; top: 50%; transform: translateY(-50%); cursor: pointer; display: flex; color: #A0AEC0; transition: 0.2s;" onmouseover="this.style.color='#4A5568'" onmouseout="this.style.color='#A0AEC0'">
-                        <svg id="pos-eye-open" style="display:none; width:18px; height:18px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-                        <svg id="pos-eye-closed" style="width:18px; height:18px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.45 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
-                    </span>
-                </div>
-            </div>
-            
-            <button style="width: 100%; padding: 14px; font-size: 1.05rem; background: var(--secondary-blue); color: white; border: none; border-radius: 10px; font-weight: 500; font-family: 'Kanit'; cursor: pointer; transition: 0.3s; display: flex; justify-content: center; align-items: center; gap: 8px;" onclick="loginPOS()" onmouseover="this.style.background='var(--primary-blue)'" onmouseout="this.style.background='var(--secondary-blue)'">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path><polyline points="10 17 15 12 10 7"></polyline><line x1="15" y1="12" x2="3" y2="12"></line></svg>
-                เข้าสู่ระบบ
-            </button>
 
-            <p style="margin-top: 22px; font-size: 0.8rem; color: #A0AEC0; line-height: 1.5;">
-                จัดทำโดย นางสาวลลิตา โชครักษ์<br>ครูโรงเรียนบ้านหาดส้มแป้น
-            </p>
-            
+            <!-- ฝั่งขวา: ฟอร์มลงชื่อเข้าใช้ -->
+            <div class="pos-login-form">
+                <h3 style="color: var(--pos-text); font-size: 1.25rem; font-weight: 600; margin-bottom: 4px;">เข้าสู่ระบบจุดขาย</h3>
+                <p style="color: var(--pos-muted); font-size: 0.86rem; margin-bottom: 24px;">ระบุชื่อผู้ปฏิบัติหน้าที่และรหัสผ่านเพื่อเริ่มใช้งาน</p>
+
+                <div class="pos-login-field">
+                    <label for="pos-cashier-name">ชื่อผู้ทำรายการ (Cashier Name)</label>
+                    <div class="pos-login-input-wrap">
+                        <span class="pos-login-input-icon">
+                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                        </span>
+                        <input type="text" id="pos-cashier-name" class="pos-login-input" placeholder="เช่น ครูลลิตา หรือ นร.เวรสหกรณ์" autocomplete="off">
+                    </div>
+                </div>
+
+                <div class="pos-login-field">
+                    <label for="pos-cashier-pwd">รหัสผ่าน (Password)</label>
+                    <div class="pos-login-input-wrap">
+                        <span class="pos-login-input-icon">
+                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                        </span>
+                        <input type="password" id="pos-cashier-pwd" class="pos-login-input" placeholder="ใส่รหัสผ่าน">
+                        <span class="eye-icon" onclick="togglePosPassword()" style="right: 12px; color: #94A3B8;">
+                            <svg id="pos-eye-open" style="display:none; width:18px; height:18px;" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                            <svg id="pos-eye-closed" style="width:18px; height:18px;" viewBox="0 0 24 24"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.45 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+                        </span>
+                    </div>
+                </div>
+
+                <button class="pos-login-submit" onclick="loginPOS()">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+                    เข้าสู่ระบบ
+                </button>
+            </div>
         </div>
     </div>
-    
+
     <div id="login-modal">
         <div class="modal-box">
             <span class="close-btn" onclick="closeLoginModal()">×</span>
@@ -1098,6 +1267,13 @@
                 </div>
 
                 <div id="tab-settings" class="tab-pane">
+                    <!-- แท็บย่อยสลับดู ตั้งค่า POS ใหม่ <-> ตั้งค่าระบบทั่วไป -->
+                    <div class="settings-subtabs">
+                        <button class="settings-subtab-btn active" onclick="switchSettingsSubTab('pos', this)">🛒 ตั้งค่าจุดขาย (POS ใหม่)</button>
+                        <button class="settings-subtab-btn" onclick="switchSettingsSubTab('general', this)">⚙️ ตั้งค่าระบบทั่วไป (เดิม)</button>
+                    </div>
+
+                    <div id="settings-pane-general" class="settings-subpane">
                     <div class="admin-card">
                         <h3 style="color: var(--primary-blue); margin-bottom: 20px;">⚙️ ตั้งค่าระบบ</h3>
                         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px;">
@@ -1177,8 +1353,10 @@
                         </div>
                     </div>
 
+                    <div id="settings-pane-pos" class="settings-subpane active">
                     <!-- 🌟 [เพิ่มใหม่] การ์ดตั้งค่าระบบ POS ใหม่ (เฉพาะ 5 ฟีเจอร์ที่ยังไม่มีในระบบเดิม) -->
                     <div class="admin-card" id="pos-new-settings-card" style="border-top: 4px solid var(--pos-navy);">
+
                         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:18px;">
                             <div>
                                 <h3 style="color: var(--primary-blue); margin:0;">🛒 ตั้งค่าระบบจุดขาย (POS ใหม่)</h3>
@@ -1320,6 +1498,7 @@
                                 </div>
                             </div>
                         </div>
+                    </div>
                     </div>
                 </div>
             </div>
@@ -4314,6 +4493,65 @@ let weeklyData = weekKeys.map(k => weekMap[k]);
                     focusCurrentPosInput();
                 };
             }
+
+                        // สลับแท็บย่อยในหน้าตั้งค่าระบบ
+            window.switchSettingsSubTab = function(subId, btnEl) {
+                document.querySelectorAll('.settings-subpane').forEach(p => p.classList.remove('active'));
+                document.querySelectorAll('.settings-subtab-btn').forEach(b => b.classList.remove('active'));
+                const target = document.getElementById('settings-pane-' + subId);
+                if (target) target.classList.add('active');
+                if (btnEl) btnEl.classList.add('active');
+            };
+
+            // กด Enter ที่ช่องชื่อผู้ขาย -> กระโดดไปช่องรหัสผ่านทันที
+            const cashierNameEl = document.getElementById('pos-cashier-name');
+            if (cashierNameEl) {
+                cashierNameEl.addEventListener('keypress', e => {
+                    if (e.key === 'Enter') {
+                        const p = document.getElementById('pos-cashier-pwd');
+                        if (p) p.focus();
+                    }
+                });
+            }
+
+            // อัปเดตแถบสถานะ Classic POS + ข้อความตอนตะกร้าว่าง
+            function updateClassicExtras() {
+                const cCashier = document.getElementById('c-cashier-name');
+                if (cCashier) cCashier.innerText = window.currentCashierName || 'เจ้าหน้าที่';
+
+                const cGuestCard = document.getElementById('c-guest-card');
+                if (cGuestCard) cGuestCard.style.display = posConfig.showGuestBtn ? 'flex' : 'none';
+
+                const paidTxs = MOCK_TRANSACTIONS.filter(t => t.status === 'paid');
+                const sumSales = paidTxs.reduce((s, t) => s + t.amount, 0);
+                const cSales = document.getElementById('c-today-sales');
+                const cCount = document.getElementById('c-today-count');
+                if (cSales) cSales.innerText = '฿' + sumSales.toLocaleString(undefined, { minimumFractionDigits: 2 });
+                if (cCount) cCount.innerText = paidTxs.length;
+
+                const cBody = document.getElementById('cart-body');
+                if (cBody && dualState.cart.length === 0) {
+                    cBody.innerHTML = '<tr><td colspan="3" style="text-align:center; padding:26px 12px; color:#94A3B8; font-size:0.9rem;">ยังไม่มีรายการสินค้า — ระบุรหัสสมาชิกแล้วสแกนราคาได้เลย</td></tr>';
+                }
+            }
+
+            // ผูก updateClassicExtras เข้ากับ renderDualPOS และ loginPOS
+            const _origRender = renderDualPOS;
+            renderDualPOS = function() { _origRender(); updateClassicExtras(); };
+            const _origLogin = window.loginPOS;
+            window.loginPOS = function() { _origLogin(); updateClassicExtras(); };
+
+            // เคลียร์ข้อความกำลังโหลดในแท็บอื่นของ Admin ตอนโหมดทดสอบ
+            const _origAdminMock = renderSandboxAdminMock;
+            renderSandboxAdminMock = function() {
+                _origAdminMock();
+                const cb = document.getElementById('cashbook-list');
+                const ex = document.getElementById('admin-expenses-list');
+                const au = document.getElementById('admin-audit-list');
+                if (cb) cb.innerHTML = '<tr><td colspan="7" align="center" style="color:#94A3B8;">โหมดทดสอบ (ยังไม่เชื่อมฐานข้อมูล)</td></tr>';
+                if (ex) ex.innerHTML = '<tr><td colspan="5" align="center" style="color:#94A3B8;">โหมดทดสอบ (ยังไม่เชื่อมฐานข้อมูล)</td></tr>';
+                if (au) au.innerHTML = '<tr><td colspan="4" align="center" style="color:#94A3B8;">โหมดทดสอบ (ยังไม่เชื่อมฐานข้อมูล)</td></tr>';
+            };
 
             // เริ่มต้นหน้าจอ Dual POS
             applyPosViewLayout();
