@@ -293,22 +293,28 @@
             line-height: 1.5 !important; 
         }
 
-                /* ==========================================
-           [เพิ่มใหม่] Dual POS (Modern Navbar + Quick POS + ตั้งค่า POS ใหม่)
+                        /* ==========================================
+           [อัปเกรดรอบ 3] Dual POS โทนสีโรงเรียน + หน้าล็อกอิน Modern + แท็บตั้งค่า
         ========================================== */
         :root {
             --pos-navy: #1A365D;
-            --pos-blue: #2B6CB0;
+            --pos-indigo: #1E3A8A;
+            --pos-blue: #2563EB;
             --pos-blue-soft: #EFF6FF;
             --pos-blue-border: #BFDBFE;
-            --pos-green: #16A34A;
-            --pos-green-hover: #15803D;
+            --pos-green: #059669;
+            --pos-green-hover: #047857;
+            --pos-green-soft: #ECFDF5;
+            --pos-green-border: #A7F3D0;
+            --pos-amber: #D97706;
+            --pos-amber-soft: #FFFBEB;
+            --pos-amber-border: #FDE68A;
             --pos-crimson: #B91C1C;
             --pos-crimson-hover: #991B1B;
             --pos-crimson-soft: #FFF1F2;
             --pos-crimson-border: #FECDD3;
             --pos-crimson-text: #881337;
-            --pos-bg: #F4F6F9;
+            --pos-bg: #EEF2F7;
             --pos-surface: #FFFFFF;
             --pos-text: #0F172A;
             --pos-muted: #64748B;
@@ -322,38 +328,40 @@
             fill: none; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0;
         }
 
+        /* ซ่อนปุ่มคู่มือแบบลอยเวลาอยู่หน้า POS (ย้ายขึ้นแถบด้านบนแล้ว ไม่บังตะกร้า 100%) */
+        body:not(.in-admin) #floating-manual-btn { display: none !important; }
+
+        #pos-section { background: var(--pos-bg); }
         #pos-section.quick-active {
             height: 100vh;
             overflow: hidden;
             background: var(--pos-bg);
         }
 
-        /* ย้ายปุ่มคู่มือไปซ้ายล่างตอนใช้ Quick POS ไม่ให้ทับปุ่มบันทึกการขาย */
-        body.in-quick-pos #floating-manual-btn {
-            left: 20px; right: auto; bottom: 16px;
-            width: 44px; height: 44px; font-size: 1.1rem;
-        }
-
-        /* แถบหัวเว็บใหม่แบบ 3 โซน + แคปซูลสไลด์ตรงกลาง */
+        /* แถบหัวเว็บ 3 โซน + เส้นแถบสีโรงเรียนบางๆ ด้านบนสุด */
         .pos-navbar-modern {
             width: 100%; height: 64px;
-            background: rgba(255, 255, 255, 0.9);
+            background: rgba(255, 255, 255, 0.94);
             backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
             padding: 0 24px;
             display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
-            border-bottom: 1px solid rgba(226, 232, 240, 0.9);
+            border-top: 3px solid transparent;
+            border-image: linear-gradient(90deg, #1E3A8A 0%, #2563EB 55%, #9F1239 100%) 1;
+            border-bottom: 1px solid #E2E8F0;
+            box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
             flex-shrink: 0; gap: 16px; position: sticky; top: 0; z-index: 50;
         }
         .pos-brand { display: flex; align-items: center; gap: 11px; min-width: 0; }
         .pos-brand-logo {
-            width: 38px; height: 38px; border-radius: 10px; background: #fff;
-            border: 1px solid var(--pos-border); box-shadow: 0 2px 6px rgba(15,23,42,0.05);
+            width: 38px; height: 38px; border-radius: 10px;
+            background: linear-gradient(135deg, #EFF6FF 0%, #FFFFFF 100%);
+            border: 1px solid #DBEAFE; box-shadow: 0 2px 6px rgba(37,99,235,0.1);
             display: flex; align-items: center; justify-content: center; padding: 3px; flex-shrink: 0;
         }
         .pos-brand-logo img { width: 100%; height: 100%; object-fit: contain; }
         .pos-brand-title-row { display: flex; align-items: center; gap: 8px; min-width: 0; }
         .pos-brand h1 {
-            margin: 0; font-size: 1.05rem; font-weight: 600; color: var(--pos-text);
+            margin: 0; font-size: 1.05rem; font-weight: 600; color: var(--pos-navy);
             white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
         }
         .pos-brand-tag {
@@ -362,39 +370,48 @@
             border: 1px solid var(--pos-crimson-border); padding: 2px 8px; border-radius: 999px; flex-shrink: 0;
         }
 
+        /* แคปซูลสลับโหมดตรงกลาง (ตัวเลือกสีกรมท่าสดชัด) */
         .mode-switcher {
             position: relative; display: grid; grid-template-columns: 1fr 1fr;
-            background: #EEF2F6; padding: 4px; border-radius: 999px;
-            border: 1px solid rgba(203, 213, 225, 0.6);
-            box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.04);
+            background: #E2E8F0; padding: 4px; border-radius: 999px;
+            box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.06);
         }
         .mode-switcher.hidden { display: none; }
         .mode-glider {
             position: absolute; top: 4px; left: 4px;
             width: calc(50% - 4px); height: calc(100% - 8px);
-            background: #fff; border-radius: 999px;
-            box-shadow: 0 2px 8px rgba(15,23,42,0.08), 0 0 0 1px rgba(15,23,42,0.04);
+            background: linear-gradient(135deg, #1A365D 0%, #2563EB 100%);
+            border-radius: 999px;
+            box-shadow: 0 3px 10px rgba(37, 99, 235, 0.28);
             transition: transform 0.28s cubic-bezier(0.32, 0.72, 0, 1); z-index: 0;
         }
         .mode-switcher.is-quick .mode-glider { transform: translateX(100%); }
         .mode-tab {
             position: relative; z-index: 1; display: inline-flex; align-items: center; justify-content: center;
-            gap: 6px; min-width: 120px; padding: 6px 16px; border: none; border-radius: 999px;
-            background: transparent; color: var(--pos-muted); font-size: 0.88rem; font-weight: 500;
+            gap: 6px; min-width: 122px; padding: 6px 16px; border: none; border-radius: 999px;
+            background: transparent; color: #475569; font-size: 0.88rem; font-weight: 500;
             cursor: pointer; transition: color 0.2s; white-space: nowrap;
         }
-        .mode-tab:hover { color: var(--pos-text); }
-        .mode-tab.active { color: var(--pos-navy); }
+        .mode-tab:hover { color: var(--pos-navy); }
+        .mode-tab.active { color: #FFFFFF; }
 
-        .pos-nav-right { display: flex; align-items: center; justify-content: flex-end; gap: 10px; }
+        .pos-nav-right { display: flex; align-items: center; justify-content: flex-end; gap: 8px; }
+        .btn-manual-pill {
+            display: inline-flex; align-items: center; gap: 6px;
+            background: var(--pos-blue-soft); color: var(--pos-blue); border: 1px solid var(--pos-blue-border);
+            padding: 7px 14px; border-radius: 999px; font-size: 0.86rem; font-weight: 500;
+            cursor: pointer; transition: all 0.2s ease; white-space: nowrap;
+        }
+        .btn-manual-pill:hover { background: var(--pos-blue); color: #FFFFFF; border-color: var(--pos-blue); }
+
         .btn-admin-pill {
             display: inline-flex; align-items: center; gap: 7px;
-            background: #F8FAFC; color: #475569; border: 1px solid var(--pos-border);
+            background: #FFFFFF; color: var(--pos-navy); border: 1px solid #CBD5E1;
             padding: 7px 15px; border-radius: 999px; font-size: 0.86rem; font-weight: 500;
             cursor: pointer; transition: all 0.2s ease; white-space: nowrap;
         }
         .btn-admin-pill .gear-icon { transition: transform 0.35s ease; }
-        .btn-admin-pill:hover { background: var(--pos-text); color: #fff; border-color: var(--pos-text); }
+        .btn-admin-pill:hover { background: var(--pos-navy); color: #fff; border-color: var(--pos-navy); }
         .btn-admin-pill:hover .gear-icon { transform: rotate(45deg); }
 
         /* พื้นที่สลับมุมมอง โหมดปกติ <-> Quick POS */
@@ -405,25 +422,51 @@
             padding: 14px 24px 18px; gap: 14px;
         }
 
-        /* Quick POS Layout (2 คอลัมน์) */
+        /* ==========================================
+           โหมดปกติ (Classic POS) เพิ่มจุดเน้นสีสันให้ดูมีชีวิตชีวา
+        ========================================== */
+        #pos-view-classic .pos-container { max-width: 940px; margin-top: 20px; padding: 0 24px; }
+        .classic-status-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 14px; }
+        .classic-mini-card {
+            background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 13px;
+            padding: 13px 16px; display: flex; align-items: center; justify-content: space-between;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+        }
+        .classic-mini-card:nth-child(1) { border-left: 4px solid var(--pos-blue); }
+        .classic-mini-card:nth-child(2) { border-left: 4px solid var(--pos-green); }
+        .classic-mini-card:nth-child(3) { border-left: 4px solid var(--pos-amber); }
+        .classic-mini-label { font-size: 0.78rem; color: var(--pos-muted); }
+        .classic-mini-val { font-size: 1.02rem; font-weight: 600; color: var(--pos-navy); margin-top: 2px; }
+        #pos-view-classic .pos-card {
+            border: 1px solid #DBEAFE; border-radius: 16px;
+            box-shadow: 0 8px 28px rgba(30, 58, 138, 0.06); padding: 24px 28px;
+        }
+        #pos-view-classic .date-selector { background: #F0F6FF; border-color: #DBEAFE; }
+
+        /* ==========================================
+           Quick POS (2 คอลัมน์ — โทนกรมท่า ฟ้า มรกต ทอง แดงเลือดหมู)
+        ========================================== */
         .quick-top-strip {
-            background: var(--pos-surface); border: 1px solid var(--pos-border); border-radius: var(--pos-radius);
-            padding: 10px 16px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-shrink: 0;
+            background: var(--pos-surface); border: 1px solid #DBEAFE; border-left: 4px solid var(--pos-blue);
+            border-radius: var(--pos-radius); padding: 10px 16px;
+            display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-shrink: 0;
+            box-shadow: 0 2px 10px rgba(30, 58, 138, 0.04);
         }
         .q-member-area { display: flex; align-items: center; gap: 8px; flex: 1; min-width: 0; }
         .q-search-input {
-            flex: 1; min-width: 180px; max-width: 340px; padding: 8px 12px; font-size: 0.95rem;
-            border: 1px solid var(--pos-border); border-radius: 9px; background: #F8FAFC; outline: none; transition: 0.2s;
+            flex: 1; min-width: 180px; max-width: 340px; padding: 8px 13px; font-size: 0.95rem;
+            border: 1.5px solid #CBD5E1; border-radius: 9px; background: #F8FAFC; outline: none; transition: 0.2s;
         }
-        .q-search-input:focus { background: #fff; border-color: var(--pos-blue); box-shadow: 0 0 0 3px rgba(43,108,176,0.1); }
+        .q-search-input:focus { background: #fff; border-color: var(--pos-blue); box-shadow: 0 0 0 3px rgba(37,99,235,0.14); }
         .q-btn {
             display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 9px;
-            font-size: 0.9rem; font-weight: 500; cursor: pointer; border: 1px solid var(--pos-border);
-            background: var(--pos-surface); color: var(--pos-text); transition: 0.15s; white-space: nowrap;
+            font-size: 0.9rem; font-weight: 500; cursor: pointer;
+            border: 1px solid var(--pos-amber-border); background: var(--pos-amber-soft); color: #B45309;
+            transition: 0.15s; white-space: nowrap;
         }
-        .q-btn:hover { background: #F8FAFC; border-color: #CBD5E1; }
-        .q-btn.primary { background: var(--pos-navy); color: #fff; border-color: var(--pos-navy); }
-        .q-btn.primary:hover { background: #102442; }
+        .q-btn:hover { background: #FEF3C7; border-color: #F59E0B; }
+        .q-btn.primary { background: linear-gradient(135deg, #1E3A8A 0%, #2563EB 100%); color: #fff; border-color: transparent; }
+        .q-btn.primary:hover { filter: brightness(1.08); }
 
         .q-active-member {
             display: none; align-items: center; gap: 12px; background: var(--pos-blue-soft);
@@ -433,107 +476,202 @@
         .q-member-name { font-weight: 600; color: var(--pos-navy); font-size: 0.95rem; }
         .q-member-cls { color: var(--pos-blue); font-size: 0.85rem; }
         .q-btn-reset { background: #fff; border: 1px solid var(--pos-blue-border); color: var(--pos-muted); padding: 3px 10px; border-radius: 6px; font-size: 0.8rem; cursor: pointer; }
-        .q-btn-reset:hover { color: var(--pos-crimson); border-color: var(--pos-crimson-border); }
+        .q-btn-reset:hover { color: var(--pos-crimson); border-color: var(--pos-crimson-border); background: var(--pos-crimson-soft); }
 
         .q-meta-right { display: flex; align-items: center; gap: 14px; color: var(--pos-muted); font-size: 0.88rem; flex-shrink: 0; }
         .q-meta-divider { width: 1px; height: 20px; background: var(--pos-border); }
-        .q-date-input { border: 1px solid var(--pos-border); border-radius: 8px; padding: 5px 9px; font-size: 0.88rem; color: var(--pos-navy); font-weight: 500; background: #F8FAFC; outline: none; }
+        .q-date-input { border: 1px solid #CBD5E1; border-radius: 8px; padding: 5px 9px; font-size: 0.88rem; color: var(--pos-navy); font-weight: 500; background: #F0F6FF; outline: none; }
 
-        .quick-grid { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 360px; gap: 16px; }
+        .quick-grid { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 365px; gap: 16px; }
         .q-cart-panel {
-            background: var(--pos-surface); border: 1px solid var(--pos-border); border-radius: var(--pos-radius);
+            background: var(--pos-surface); border: 1px solid #DBEAFE; border-radius: var(--pos-radius);
             display: flex; flex-direction: column; min-height: 0; overflow: hidden;
+            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
         }
-        .q-scan-header { padding: 14px 16px 12px; border-bottom: 1px solid var(--pos-border-light); display: flex; flex-direction: column; gap: 10px; }
+        .q-scan-header { padding: 14px 16px 12px; border-bottom: 1px solid #E2E8F0; background: #FAFCFF; display: flex; flex-direction: column; gap: 10px; }
         .q-scan-row { display: flex; gap: 10px; align-items: center; }
         .q-scan-wrap { position: relative; flex: 1; }
-        .q-scan-wrap .pos-icon { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: var(--pos-muted); pointer-events: none; }
-        .q-scan-input { width: 100%; padding: 11px 14px 11px 38px; font-size: 1.05rem; border: 1.5px solid #CBD5E1; border-radius: 10px; outline: none; transition: 0.2s; }
-        .q-scan-input:focus { border-color: var(--pos-blue); box-shadow: 0 0 0 3px rgba(43,108,176,0.1); }
-        .q-scan-input:disabled { background: #F8FAFC; border-color: var(--pos-border); color: #94A3B8; cursor: not-allowed; }
-        .q-mode-select { padding: 10px 12px; border-radius: 10px; border: 1px solid var(--pos-border); background: #F8FAFC; color: var(--pos-navy); font-size: 0.9rem; font-weight: 500; outline: none; cursor: pointer; }
+        .q-scan-wrap .pos-icon { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: var(--pos-blue); pointer-events: none; }
+        .q-scan-input { width: 100%; padding: 11px 14px 11px 38px; font-size: 1.05rem; border: 1.5px solid #93C5FD; border-radius: 10px; background: #FFFFFF; outline: none; transition: 0.2s; }
+        .q-scan-input:focus { border-color: var(--pos-blue); box-shadow: 0 0 0 3px rgba(37,99,235,0.14); }
+        .q-scan-input:disabled { background: #F1F5F9; border-color: var(--pos-border); color: #94A3B8; cursor: not-allowed; }
+        .q-mode-select { padding: 10px 12px; border-radius: 10px; border: 1px solid var(--pos-blue-border); background: var(--pos-blue-soft); color: var(--pos-navy); font-size: 0.9rem; font-weight: 500; outline: none; cursor: pointer; }
 
-        .q-quick-chips { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-        .q-quick-chips span { font-size: 0.82rem; color: var(--pos-muted); margin-right: 4px; }
-        .q-chip { padding: 4px 13px; border-radius: 999px; border: 1px solid var(--pos-border); background: #F8FAFC; color: var(--pos-navy); font-size: 0.88rem; font-weight: 500; cursor: pointer; transition: 0.15s; }
-        .q-chip:hover:not(:disabled) { background: var(--pos-blue-soft); border-color: var(--pos-blue-border); color: var(--pos-blue); }
-        .q-chip:disabled { opacity: 0.4; cursor: not-allowed; }
+        /* ปุ่มราคาด่วนโทนฟ้าสด จิ้มง่ายบน iPad */
+        .q-quick-chips { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+        .q-quick-chips span { font-size: 0.82rem; color: var(--pos-navy); font-weight: 500; margin-right: 2px; }
+        .q-chip {
+            padding: 5px 14px; border-radius: 999px;
+            border: 1px solid var(--pos-blue-border); background: var(--pos-blue-soft); color: #1D4ED8;
+            font-size: 0.88rem; font-weight: 500; cursor: pointer; transition: 0.15s;
+        }
+        .q-chip:hover:not(:disabled) { background: var(--pos-blue); border-color: var(--pos-blue); color: #FFFFFF; transform: translateY(-1px); }
+        .q-chip:disabled { opacity: 0.45; background: #F1F5F9; border-color: #E2E8F0; color: #94A3B8; cursor: not-allowed; }
 
         .q-table-scroll { flex: 1; overflow-y: auto; position: relative; }
         .q-table { width: 100%; border-collapse: collapse; }
-        .q-table th { position: sticky; top: 0; background: var(--pos-surface); color: var(--pos-muted); font-size: 0.82rem; font-weight: 500; padding: 10px 16px; text-align: left; border-bottom: 1px solid var(--pos-border); z-index: 2; }
+        .q-table th { position: sticky; top: 0; background: #F0F6FF; color: var(--pos-navy); font-size: 0.82rem; font-weight: 600; padding: 10px 16px; text-align: left; border-bottom: 1px solid #DBEAFE; z-index: 2; }
         .q-table td { padding: 11px 16px; border-bottom: 1px solid var(--pos-border-light); font-size: 0.95rem; vertical-align: middle; }
-        .q-table tr:hover td { background: #FAFCFF; }
-        .q-stepper { display: inline-flex; align-items: center; border: 1px solid var(--pos-border); border-radius: 8px; overflow: hidden; background: var(--pos-surface); }
-        .q-stepper button { width: 28px; height: 28px; border: none; background: transparent; color: var(--pos-navy); font-size: 1rem; cursor: pointer; }
-        .q-stepper button:hover { background: #F8FAFC; }
-        .q-stepper span { min-width: 28px; text-align: center; font-size: 0.9rem; font-weight: 600; }
+        .q-table tr:hover td { background: #F8FAFF; }
+        .q-stepper { display: inline-flex; align-items: center; border: 1px solid var(--pos-blue-border); border-radius: 8px; overflow: hidden; background: var(--pos-surface); }
+        .q-stepper button { width: 28px; height: 28px; border: none; background: transparent; color: var(--pos-blue); font-size: 1rem; font-weight: 600; cursor: pointer; }
+        .q-stepper button:hover { background: var(--pos-blue-soft); }
+        .q-stepper span { min-width: 28px; text-align: center; font-size: 0.9rem; font-weight: 600; color: var(--pos-navy); }
         .q-del-btn { background: transparent; border: none; color: #94A3B8; width: 30px; height: 30px; border-radius: 7px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
         .q-del-btn:hover { background: var(--pos-crimson-soft); color: var(--pos-crimson); }
 
         .q-empty { height: 100%; min-height: 200px; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #94A3B8; gap: 8px; padding: 20px; text-align: center; }
-        .q-empty svg { width: 40px; height: 40px; stroke: #CBD5E1; stroke-width: 1.4; fill: none; }
-        .q-total-mode-box { display: none; height: 100%; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 24px; }
+        .q-empty svg { width: 42px; height: 42px; stroke: #93C5FD; stroke-width: 1.5; fill: none; }
+        .q-total-mode-box { display: none; height: 100%; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 24px; background: #FAFCFF; }
         .q-total-mode-box.show { display: flex; }
-        .q-total-mode-input { width: 240px; text-align: center; font-size: 2.2rem; font-weight: 600; padding: 12px; border: 1.5px solid var(--pos-blue); border-radius: 12px; color: var(--pos-navy); outline: none; }
-        .q-cart-footer { padding: 10px 16px; border-top: 1px solid var(--pos-border-light); display: flex; justify-content: space-between; align-items: center; font-size: 0.88rem; color: var(--pos-muted); background: #FAFCFF; }
-        .q-clear-link { background: transparent; border: none; color: var(--pos-muted); font-size: 0.86rem; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; padding: 4px 8px; border-radius: 6px; }
+        .q-total-mode-input { width: 240px; text-align: center; font-size: 2.2rem; font-weight: 600; padding: 12px; border: 2px solid var(--pos-blue); border-radius: 12px; color: var(--pos-navy); outline: none; }
+        .q-cart-footer { padding: 11px 16px; border-top: 1px solid #DBEAFE; display: flex; justify-content: space-between; align-items: center; font-size: 0.88rem; color: var(--pos-muted); background: #F8FAFF; }
+        .q-clear-link { background: transparent; border: none; color: var(--pos-muted); font-size: 0.86rem; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; padding: 4px 9px; border-radius: 7px; }
         .q-clear-link:hover { color: var(--pos-crimson); background: var(--pos-crimson-soft); }
 
-        /* ฝั่งขวา Quick POS (จอสรุป + เงินทอน + โหมดค้างจ่ายสีแดงเลือดหมู) */
-        .q-checkout-panel { background: var(--pos-surface); border: 1px solid var(--pos-border); border-radius: var(--pos-radius); padding: 16px; display: flex; flex-direction: column; gap: 14px; overflow-y: auto; }
-        .q-total-card { background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%); color: #fff; border-radius: 11px; padding: 16px 18px; transition: background 0.25s ease; }
-        .q-total-card.credit-active { background: linear-gradient(135deg, #450A0A 0%, #7F1D1D 100%); }
-        .q-total-head { display: flex; justify-content: space-between; align-items: center; font-size: 0.78rem; color: #94A3B8; }
+        /* ฝั่งขวา Quick POS (จอสรุปสีกรมท่า-ทอง / ค้างจ่ายแดงเลือดหมู + ช่องรับเงิน-ทอนเงินแยกสีชัด) */
+        .q-checkout-panel {
+            background: var(--pos-surface); border: 1px solid #DBEAFE; border-radius: var(--pos-radius);
+            padding: 16px; display: flex; flex-direction: column; gap: 14px; overflow-y: auto;
+            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+        }
+        .q-total-card {
+            background: linear-gradient(135deg, #0F172A 0%, #1E3A8A 100%);
+            color: #fff; border-radius: 12px; padding: 16px 18px;
+            box-shadow: 0 8px 20px rgba(30, 58, 138, 0.22); transition: background 0.25s ease;
+        }
+        .q-total-card.credit-active {
+            background: linear-gradient(135deg, #450A0A 0%, #991B1B 100%);
+            box-shadow: 0 8px 20px rgba(153, 27, 27, 0.22);
+        }
+        .q-total-head { display: flex; justify-content: space-between; align-items: center; font-size: 0.78rem; color: #BFDBFE; }
         .q-total-card.credit-active .q-total-head { color: #FECACA; }
-        .q-pill-status { font-size: 0.72rem; padding: 2px 10px; border-radius: 999px; background: rgba(255,255,255,0.12); color: #E2E8F0; font-weight: 500; }
-        .q-pill-status.credit { background: rgba(254,205,211,0.2); color: #FFE4E6; border: 1px solid rgba(254,205,211,0.35); }
-        .q-total-num { text-align: right; font-size: 2.45rem; font-weight: 600; color: #fff; margin: 6px 0 4px; line-height: 1.1; }
-        .q-total-num span { font-size: 1.35rem; color: rgba(255,255,255,0.65); font-weight: 400; margin-left: 4px; }
-        .q-total-foot { display: flex; justify-content: space-between; font-size: 0.8rem; color: rgba(255,255,255,0.65); padding-top: 8px; border-top: 1px solid rgba(255,255,255,0.1); }
+        .q-pill-status { font-size: 0.72rem; padding: 2px 10px; border-radius: 999px; background: rgba(16, 185, 129, 0.22); color: #6EE7B7; border: 1px solid rgba(110, 231, 183, 0.35); font-weight: 500; }
+        .q-pill-status.credit { background: rgba(254, 205, 211, 0.22); color: #FFE4E6; border: 1px solid rgba(254, 205, 211, 0.4); }
+        .q-total-num { text-align: right; font-size: 2.55rem; font-weight: 600; color: #FCD34D; margin: 6px 0 4px; line-height: 1.1; }
+        .q-total-card.credit-active .q-total-num { color: #FFFFFF; }
+        .q-total-num span { font-size: 1.35rem; color: rgba(255,255,255,0.7); font-weight: 400; margin-left: 4px; }
+        .q-total-foot { display: flex; justify-content: space-between; font-size: 0.8rem; color: rgba(255,255,255,0.72); padding-top: 8px; border-top: 1px solid rgba(255,255,255,0.12); }
 
-        .q-pay-segment { display: grid; grid-template-columns: 1fr 1fr; background: #F1F5F9; padding: 4px; border-radius: 10px; gap: 4px; }
-        .q-pay-btn { padding: 8px; border: none; border-radius: 7px; background: transparent; color: var(--pos-muted); font-size: 0.92rem; font-weight: 500; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; transition: 0.2s; }
-        .q-pay-btn.active-cash { background: #fff; color: var(--pos-green); box-shadow: 0 1px 3px rgba(15,23,42,0.08); }
-        .q-pay-btn.active-credit { background: #fff; color: var(--pos-crimson); box-shadow: 0 1px 3px rgba(185,28,28,0.12); }
+        .q-pay-segment { display: grid; grid-template-columns: 1fr 1fr; background: #EEF2F7; padding: 4px; border-radius: 10px; gap: 4px; }
+        .q-pay-btn { padding: 9px 8px; border: none; border-radius: 8px; background: transparent; color: var(--pos-muted); font-size: 0.92rem; font-weight: 500; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; transition: 0.2s; }
+        .q-pay-btn.active-cash { background: var(--pos-green-soft); color: var(--pos-green); box-shadow: 0 1px 3px rgba(5,150,105,0.14); border: 1px solid var(--pos-green-border); }
+        .q-pay-btn.active-credit { background: var(--pos-crimson-soft); color: var(--pos-crimson); box-shadow: 0 1px 3px rgba(185,28,28,0.14); border: 1px solid var(--pos-crimson-border); }
         .q-pay-btn:disabled { opacity: 0.42; cursor: not-allowed; }
-        .q-credit-lock-note { display: none; font-size: 0.78rem; color: var(--pos-muted); background: #F8FAFC; border: 1px solid var(--pos-border); border-radius: 8px; padding: 6px 10px; text-align: center; }
+        .q-credit-lock-note { display: none; font-size: 0.78rem; color: #92400E; background: var(--pos-amber-soft); border: 1px solid var(--pos-amber-border); border-radius: 8px; padding: 6px 10px; text-align: center; }
         .q-credit-lock-note.show { display: block; }
 
         .q-cash-area { display: flex; flex-direction: column; gap: 12px; }
         .q-cash-area.hidden { display: none; }
         .q-io-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-        .q-io-box { background: #F8FAFC; border: 1px solid var(--pos-border); border-radius: 10px; padding: 10px 12px; }
-        .q-io-box label { display: block; font-size: 0.78rem; color: var(--pos-muted); margin-bottom: 2px; }
-        .q-io-input { width: 100%; border: none; background: transparent; font-size: 1.4rem; font-weight: 600; color: var(--pos-text); text-align: right; outline: none; }
-        .q-change-val { font-size: 1.4rem; font-weight: 600; text-align: right; color: var(--pos-green); }
+        .q-io-box { border-radius: 10px; padding: 10px 12px; }
+        .q-io-box:nth-child(1) { background: var(--pos-blue-soft); border: 1px solid var(--pos-blue-border); }
+        .q-io-box:nth-child(2) { background: var(--pos-green-soft); border: 1px solid var(--pos-green-border); }
+        .q-io-box label { display: block; font-size: 0.78rem; color: #475569; margin-bottom: 2px; font-weight: 500; }
+        .q-io-input { width: 100%; border: none; background: transparent; font-size: 1.4rem; font-weight: 600; color: var(--pos-navy); text-align: right; outline: none; }
+        .q-change-val { font-size: 1.4rem; font-weight: 700; text-align: right; color: var(--pos-green); }
         .q-change-val.short { color: var(--pos-crimson); }
 
         .q-denom-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-        .q-denom { padding: 10px 6px; border-radius: 8px; border: 1px solid var(--pos-border); background: var(--pos-surface); color: var(--pos-text); font-size: 0.92rem; font-weight: 500; cursor: pointer; transition: 0.15s; }
-        .q-denom:hover { background: #F8FAFC; border-color: #CBD5E1; }
-        .q-denom.exact { background: var(--pos-blue-soft); border-color: var(--pos-blue-border); color: var(--pos-navy); }
-        .q-denom.clear { color: var(--pos-muted); background: #F1F5F9; border-color: var(--pos-border); }
+        .q-denom { padding: 10px 6px; border-radius: 9px; border: 1px solid #CBD5E1; background: #FFFFFF; color: var(--pos-navy); font-size: 0.92rem; font-weight: 500; cursor: pointer; transition: 0.15s; }
+        .q-denom:hover { background: var(--pos-blue-soft); border-color: var(--pos-blue); color: var(--pos-blue); }
+        .q-denom.exact { background: var(--pos-blue-soft); border-color: var(--pos-blue-border); color: #1D4ED8; font-weight: 600; }
+        .q-denom.clear { color: #64748B; background: #F1F5F9; border-color: #CBD5E1; }
         .q-denom.clear:hover { color: var(--pos-crimson); background: var(--pos-crimson-soft); border-color: var(--pos-crimson-border); }
 
         .q-credit-info { display: none; background: var(--pos-crimson-soft); border: 1px solid var(--pos-crimson-border); border-radius: 10px; padding: 14px; font-size: 0.88rem; color: var(--pos-crimson-text); line-height: 1.6; }
         .q-credit-info.show { display: block; }
         .q-submit-btn {
-            margin-top: auto; width: 100%; padding: 14px; border: none; border-radius: 10px;
-            background: var(--pos-green); color: #fff; font-size: 1.05rem; font-weight: 500;
-            cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; transition: 0.2s;
+            margin-top: auto; width: 100%; padding: 14px; border: none; border-radius: 11px;
+            background: linear-gradient(135deg, #059669 0%, #10B981 100%); color: #fff;
+            font-size: 1.05rem; font-weight: 500; cursor: pointer;
+            display: flex; align-items: center; justify-content: center; gap: 8px;
+            box-shadow: 0 6px 16px rgba(5, 150, 105, 0.25); transition: 0.2s;
         }
-        .q-submit-btn:hover:not(:disabled) { background: var(--pos-green-hover); }
-        .q-submit-btn.credit { background: var(--pos-crimson); }
-        .q-submit-btn.credit:hover:not(:disabled) { background: var(--pos-crimson-hover); }
-        .q-submit-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+        .q-submit-btn:hover:not(:disabled) { filter: brightness(1.06); transform: translateY(-1px); }
+        .q-submit-btn.credit { background: linear-gradient(135deg, #991B1B 0%, #DC2626 100%); box-shadow: 0 6px 16px rgba(185, 28, 28, 0.25); }
+        .q-submit-btn:disabled { opacity: 0.42; cursor: not-allowed; box-shadow: none; transform: none; }
         .q-hint { text-align: center; font-size: 0.76rem; color: var(--pos-muted); }
 
-        /* สไตล์การ์ดตั้งค่า POS ใหม่ภายใน #tab-settings */
+        /* ==========================================
+           หน้าล็อกอิน Modern Editorial (กรมท่าไล่เฉดแดงเลือดหมู + ฟอร์มขาวคลีน)
+        ========================================== */
+        .pos-login-backdrop {
+            position: fixed; inset: 0; z-index: 1000;
+            background: radial-gradient(circle at 20% 20%, rgba(30, 58, 138, 0.35), rgba(15, 23, 42, 0.62));
+            backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+            display: flex; justify-content: center; align-items: center; padding: 20px;
+        }
+        .pos-login-card {
+            width: 100%; max-width: 700px;
+            background: #FFFFFF; border-radius: 22px;
+            box-shadow: 0 30px 70px rgba(15, 23, 42, 0.32);
+            display: grid; grid-template-columns: 270px 1fr;
+            overflow: hidden;
+        }
+        .pos-login-brand {
+            position: relative;
+            background: linear-gradient(155deg, #0F172A 0%, #1E3A5F 58%, #7F1D1D 100%);
+            padding: 34px 26px; color: #FFFFFF;
+            display: flex; flex-direction: column; justify-content: space-between;
+            overflow: hidden;
+        }
+        .pos-login-brand::after {
+            content: ""; position: absolute; width: 210px; height: 210px; border-radius: 50%;
+            background: radial-gradient(circle, rgba(252, 211, 77, 0.16) 0%, transparent 70%);
+            bottom: -70px; right: -70px; pointer-events: none;
+        }
+        .pos-login-crest {
+            width: 64px; height: 64px; border-radius: 16px;
+            background: rgba(255, 255, 255, 0.14); backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.24);
+            display: flex; align-items: center; justify-content: center; padding: 7px; margin-bottom: 18px;
+        }
+        .pos-login-crest img { width: 100%; height: 100%; object-fit: contain; }
+        .pos-login-form { padding: 34px 36px; display: flex; flex-direction: column; justify-content: center; }
+        .pos-login-field { margin-bottom: 16px; text-align: left; }
+        .pos-login-field label { display: block; font-size: 0.84rem; color: #334155; margin-bottom: 6px; font-weight: 500; }
+        .pos-login-input-wrap { position: relative; }
+        .pos-login-input-icon { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: #94A3B8; display: flex; pointer-events: none; }
+        .pos-login-input {
+            width: 100%; padding: 11px 42px 11px 40px;
+            border: 1.5px solid #E2E8F0; border-radius: 10px;
+            background: #F8FAFC; color: #0F172A; font-size: 0.95rem; outline: none; transition: 0.2s;
+        }
+        .pos-login-input:focus { background: #FFFFFF; border-color: var(--pos-blue); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14); }
+        .pos-login-submit {
+            width: 100%; margin-top: 8px; padding: 12px 16px;
+            background: linear-gradient(135deg, #1A365D 0%, #2563EB 100%);
+            color: #FFFFFF; border: none; border-radius: 10px; font-size: 0.98rem; font-weight: 500;
+            cursor: pointer; display: flex; justify-content: center; align-items: center; gap: 8px;
+            box-shadow: 0 6px 16px rgba(37, 99, 235, 0.26); transition: 0.2s;
+        }
+        .pos-login-submit:hover { filter: brightness(1.08); transform: translateY(-1px); }
+
+        /* ==========================================
+           แท็บย่อย & การ์ดตั้งค่า POS ใหม่ภายใน #tab-settings
+        ========================================== */
+        .settings-subtabs {
+            display: inline-flex; gap: 6px; background: #E2E8F0; padding: 5px;
+            border-radius: 12px; margin-bottom: 20px;
+        }
+        .settings-subtab-btn {
+            border: none; background: transparent; color: #475569;
+            padding: 9px 18px; border-radius: 9px; font-size: 0.94rem; font-weight: 500;
+            cursor: pointer; transition: 0.2s; display: inline-flex; align-items: center; gap: 7px;
+        }
+        .settings-subtab-btn:hover { color: var(--pos-navy); }
+        .settings-subtab-btn.active {
+            background: linear-gradient(135deg, #1A365D 0%, #2563EB 100%); color: #FFFFFF;
+            box-shadow: 0 3px 10px rgba(37, 99, 235, 0.25);
+        }
+        .settings-subpane { display: none; }
+        .settings-subpane.active { display: block; }
+
         .pos-set-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
-        .pos-set-card { background: #F8FAFC; border: 1px solid var(--pos-border); border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 12px; }
+        .pos-set-card { background: #F8FAFF; border: 1px solid #DBEAFE; border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 12px; }
         .pos-set-card.full { grid-column: 1 / -1; }
-        .pos-set-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; padding-bottom: 10px; border-bottom: 1px solid var(--pos-border); }
+        .pos-set-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; padding-bottom: 10px; border-bottom: 1px solid #DBEAFE; }
         .pos-set-title { font-size: 0.98rem; font-weight: 600; color: var(--pos-navy); }
         .pos-set-desc { font-size: 0.82rem; color: var(--pos-muted); margin-top: 2px; }
         .pos-new-badge { font-size: 0.68rem; font-weight: 600; color: var(--pos-blue); background: var(--pos-blue-soft); border: 1px solid var(--pos-blue-border); padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
@@ -542,14 +680,14 @@
         .pos-switch input { opacity: 0; width: 0; height: 0; }
         .pos-slider { position: absolute; cursor: pointer; inset: 0; background: #CBD5E1; border-radius: 999px; transition: 0.25s; }
         .pos-slider:before { content: ""; position: absolute; height: 18px; width: 18px; left: 3px; bottom: 3px; background: #fff; border-radius: 50%; box-shadow: 0 1px 3px rgba(0,0,0,0.18); transition: 0.25s; }
-        .pos-switch input:checked + .pos-slider { background: var(--pos-navy); }
+        .pos-switch input:checked + .pos-slider { background: var(--pos-blue); }
         .pos-switch input:checked + .pos-slider:before { transform: translateX(20px); }
         .pos-opt-pills { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; }
         .pos-opt-pill { padding: 8px 10px; border: 1.5px solid var(--pos-border); border-radius: 9px; background: #fff; color: var(--pos-muted); font-size: 0.86rem; font-weight: 500; cursor: pointer; text-align: center; transition: 0.18s; }
         .pos-opt-pill.selected { background: var(--pos-blue-soft); border-color: var(--pos-blue); color: var(--pos-navy); }
         .pos-opt-pill.selected-crimson { background: var(--pos-crimson-soft); border-color: var(--pos-crimson); color: var(--pos-crimson-text); }
         .pos-tag-wrap { display: flex; flex-wrap: wrap; gap: 7px; }
-        .pos-edit-tag { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px 4px 12px; border-radius: 999px; background: #fff; border: 1px solid var(--pos-border); font-size: 0.86rem; font-weight: 500; color: var(--pos-navy); }
+        .pos-edit-tag { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px 4px 12px; border-radius: 999px; background: #fff; border: 1px solid var(--pos-blue-border); font-size: 0.86rem; font-weight: 500; color: var(--pos-navy); }
         .pos-edit-tag button { border: none; background: transparent; color: #94A3B8; cursor: pointer; font-size: 0.9rem; }
         .pos-edit-tag button:hover { color: var(--pos-crimson); }
 
@@ -557,131 +695,21 @@
             .pos-navbar-modern { padding: 0 16px; }
             #pos-view-quick.active { padding: 12px 16px 14px; }
             .quick-grid { grid-template-columns: 1fr 315px; gap: 12px; }
-            .q-total-num { font-size: 2.1rem; }
+            .q-total-num { font-size: 2.15rem; }
             .q-meta-right .hide-md { display: none; }
         }
-                @media (max-width: 900px) {
+        @media (max-width: 900px) {
             .pos-navbar-modern { display: flex; justify-content: space-between; flex-wrap: wrap; height: auto; padding: 10px 14px; }
             .pos-set-grid { grid-template-columns: 1fr; }
-        }
-
-        /* ==========================================
-           [ปรับปรุงรอบ 2] หน้าล็อกอินแนวนอน + Classic POS เต็มตา + แท็บย่อยตั้งค่า
-        ========================================== */
-        body.in-quick-pos #floating-manual-btn {
-            left: 20px; right: auto; bottom: 14px;
-            padding: 7px 13px; width: auto; height: auto; font-size: 0.82rem;
-        }
-
-        /* หน้าล็อกอินแนวนอน 2 ฝั่ง (กว้างสมส่วน ไม่สูงเก้งก้าง) */
-        .pos-login-backdrop {
-            position: fixed; inset: 0; z-index: 1000;
-            background: rgba(241, 245, 249, 0.86);
-            backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-            display: flex; justify-content: center; align-items: center; padding: 20px;
-        }
-        .pos-login-card {
-            width: 100%; max-width: 740px;
-            background: #FFFFFF; border-radius: 20px;
-            border: 1px solid #E2E8F0;
-            box-shadow: 0 24px 60px rgba(15, 23, 42, 0.09);
-            display: grid; grid-template-columns: 290px 1fr;
-            overflow: hidden;
-        }
-        .pos-login-brand {
-            background: linear-gradient(160deg, #F8FAFC 0%, #EFF6FF 100%);
-            border-right: 1px solid #E2E8F0;
-            padding: 36px 28px;
-            display: flex; flex-direction: column; justify-content: space-between; align-items: center; text-align: center;
-        }
-        .pos-login-crest {
-            width: 78px; height: 78px; border-radius: 18px;
-            background: #FFFFFF; border: 1px solid #E2E8F0;
-            box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
-            display: flex; align-items: center; justify-content: center; padding: 8px; margin-bottom: 16px;
-        }
-        .pos-login-crest img { width: 100%; height: 100%; object-fit: contain; }
-        .pos-login-form {
-            padding: 36px 38px;
-            display: flex; flex-direction: column; justify-content: center;
-        }
-        .pos-login-field { margin-bottom: 18px; text-align: left; }
-        .pos-login-field label { display: block; font-size: 0.85rem; color: #475569; margin-bottom: 7px; font-weight: 500; }
-        .pos-login-input-wrap { position: relative; }
-        .pos-login-input-icon {
-            position: absolute; left: 13px; top: 50%; transform: translateY(-50%);
-            color: #94A3B8; display: flex; pointer-events: none;
-        }
-        .pos-login-input {
-            width: 100%; padding: 11px 42px 11px 40px;
-            border: 1.5px solid #E2E8F0; border-radius: 10px;
-            background: #F8FAFC; color: #0F172A; font-size: 0.96rem;
-            outline: none; transition: 0.2s;
-        }
-        .pos-login-input:focus {
-            background: #FFFFFF; border-color: var(--pos-blue);
-            box-shadow: 0 0 0 3px rgba(43, 108, 176, 0.12);
-        }
-        .pos-login-submit {
-            width: 100%; margin-top: 6px; padding: 12px 16px;
-            background: var(--pos-navy); color: #FFFFFF;
-            border: none; border-radius: 10px; font-size: 1rem; font-weight: 500;
-            cursor: pointer; display: flex; justify-content: center; align-items: center; gap: 8px;
-            transition: 0.2s;
-        }
-        .pos-login-submit:hover { background: #102442; transform: translateY(-1px); }
-
-        @media (max-width: 720px) {
-            .pos-login-card { grid-template-columns: 1fr; max-width: 420px; }
-            .pos-login-brand { border-right: none; border-bottom: 1px solid #E2E8F0; padding: 24px 20px; }
-            .pos-login-form { padding: 26px 24px; }
-        }
-
-        /* ปรับหน้า POS โหมดปกติให้เต็มตา สมดุล ไม่โล่งเกินไป */
-        #pos-view-classic .pos-container {
-            max-width: 940px;
-            margin-top: 20px;
-            padding: 0 24px;
-        }
-        .classic-status-strip {
-            display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
-            margin-bottom: 14px;
-        }
-        .classic-mini-card {
-            background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 12px;
-            padding: 12px 16px; display: flex; align-items: center; justify-content: space-between;
-            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.02);
-        }
-        .classic-mini-label { font-size: 0.78rem; color: #64748B; }
-        .classic-mini-val { font-size: 1rem; font-weight: 600; color: #0F172A; margin-top: 2px; }
-        #pos-view-classic .pos-card {
-            border: 1px solid #E2E8F0;
-            border-radius: 16px;
-            box-shadow: 0 6px 24px rgba(15, 23, 42, 0.04);
-            padding: 24px 28px;
         }
         @media (max-width: 767px) {
             .classic-status-strip { grid-template-columns: 1fr; }
         }
-
-        /* แท็บย่อยภายในหน้าตั้งค่าระบบ (แยกตั้งค่า POS ใหม่ กับ ตั้งค่าทั่วไปเดิม) */
-        .settings-subtabs {
-            display: inline-flex; gap: 6px;
-            background: #EEF2F6; padding: 5px; border-radius: 12px;
-            border: 1px solid #E2E8F0; margin-bottom: 20px;
+        @media (max-width: 720px) {
+            .pos-login-card { grid-template-columns: 1fr; max-width: 420px; }
+            .pos-login-brand { padding: 24px 20px; }
+            .pos-login-form { padding: 26px 24px; }
         }
-        .settings-subtab-btn {
-            border: none; background: transparent; color: #64748B;
-            padding: 9px 18px; border-radius: 9px; font-size: 0.94rem; font-weight: 500;
-            cursor: pointer; transition: 0.2s; display: inline-flex; align-items: center; gap: 7px;
-        }
-        .settings-subtab-btn:hover { color: #0F172A; }
-        .settings-subtab-btn.active {
-            background: #FFFFFF; color: var(--pos-navy);
-            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.07);
-        }
-        .settings-subpane { display: none; }
-        .settings-subpane.active { display: block; }
     </style>
 </head>
 <body>
@@ -716,7 +744,11 @@
                 </button>
             </div>
 
-            <div class="pos-nav-right">
+                        <div class="pos-nav-right">
+                <button class="btn-manual-pill" onclick="window.showUserManual()">
+                    <svg class="pos-icon" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                    คู่มือ
+                </button>
                 <button class="btn-admin-pill" onclick="openAdminLogin()">
                     <svg class="pos-icon gear-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
                     ตั้งค่า (Admin)
@@ -953,30 +985,32 @@
         </div>
     </div>
 
-        <div id="pos-login-modal" class="pos-login-backdrop">
+            <div id="pos-login-modal" class="pos-login-backdrop">
         <div class="pos-login-card">
-            <!-- ฝั่งซ้าย: ข้อมูลโรงเรียน & แบรนด์ -->
+            <!-- ฝั่งซ้าย: โทนกรมท่า-แดงเลือดหมูเข้ม เรียบหรู -->
             <div class="pos-login-brand">
-                <div style="display:flex; flex-direction:column; align-items:center;">
+                <div>
                     <div class="pos-login-crest">
                         <img src="https://www.banhadsompan.ac.th/_files_school/86101511/data/86101511_0_20240629-000624.png" alt="โลโก้">
                     </div>
-                    <span class="pos-brand-tag" style="margin-bottom:10px;">POS SYSTEM</span>
-                    <h2 style="color: var(--pos-navy); font-size: 1.35rem; font-weight: 600; line-height: 1.3;">สหกรณ์โรงเรียน<br>บ้านหาดส้มแป้น</h2>
-                    <p style="color: var(--pos-muted); font-size: 0.82rem; margin-top: 8px;">School Cooperative Administration</p>
+                    <div style="font-size:0.72rem; letter-spacing:1.4px; color:#FCD34D; font-weight:600; margin-bottom:6px;">SCHOOL COOPERATIVE</div>
+                    <h2 style="font-size:1.38rem; font-weight:600; line-height:1.35; color:#FFFFFF;">สหกรณ์โรงเรียน<br>บ้านหาดส้มแป้น</h2>
+                    <p style="font-size:0.82rem; color:rgba(255,255,255,0.68); margin-top:10px; line-height:1.5;">
+                        ระบบจุดขายหน้าร้าน (POS) และบริหารจัดการบัญชีสหกรณ์
+                    </p>
                 </div>
-                <p style="font-size: 0.76rem; color: #94A3B8; line-height: 1.5; margin-top: 20px;">
+                <div style="font-size:0.74rem; color:rgba(255,255,255,0.52); border-top:1px solid rgba(255,255,255,0.12); padding-top:14px; line-height:1.5;">
                     จัดทำโดย นางสาวลลิตา โชครักษ์<br>ครูโรงเรียนบ้านหาดส้มแป้น
-                </p>
+                </div>
             </div>
 
             <!-- ฝั่งขวา: ฟอร์มลงชื่อเข้าใช้ -->
             <div class="pos-login-form">
-                <h3 style="color: var(--pos-text); font-size: 1.25rem; font-weight: 600; margin-bottom: 4px;">เข้าสู่ระบบจุดขาย</h3>
-                <p style="color: var(--pos-muted); font-size: 0.86rem; margin-bottom: 24px;">ระบุชื่อผู้ปฏิบัติหน้าที่และรหัสผ่านเพื่อเริ่มใช้งาน</p>
+                <h3 style="color: var(--pos-navy); font-size: 1.3rem; font-weight: 600; margin-bottom: 4px;">ยินดีต้อนรับ</h3>
+                <p style="color: var(--pos-muted); font-size: 0.86rem; margin-bottom: 24px;">ลงชื่อผู้ทำรายการเพื่อเริ่มเปิดการขาย</p>
 
                 <div class="pos-login-field">
-                    <label for="pos-cashier-name">ชื่อผู้ทำรายการ (Cashier Name)</label>
+                    <label for="pos-cashier-name">ชื่อผู้ทำรายการ</label>
                     <div class="pos-login-input-wrap">
                         <span class="pos-login-input-icon">
                             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
@@ -986,7 +1020,7 @@
                 </div>
 
                 <div class="pos-login-field">
-                    <label for="pos-cashier-pwd">รหัสผ่าน (Password)</label>
+                    <label for="pos-cashier-pwd">รหัสผ่าน</label>
                     <div class="pos-login-input-wrap">
                         <span class="pos-login-input-icon">
                             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
@@ -1000,8 +1034,8 @@
                 </div>
 
                 <button class="pos-login-submit" onclick="loginPOS()">
-                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
-                    เข้าสู่ระบบ
+                    เข้าสู่ระบบจุดขาย
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
                 </button>
             </div>
         </div>
@@ -1345,15 +1379,17 @@
                                         <label style="display:block; font-size: 0.85rem; color: #4A5568; margin-bottom: 5px;">ถึงวันที่:</label>
                                         <input type="date" id="clear-end-date" style="width: 100%;">
                                     </div>
-                                                                        <div style="flex: 1;">
+                                    <div style="flex: 1;">
                                         <button class="btn-red" style="width: 100%; height: 42px; background: #E53E3E; color: white;" onclick="clearHistoryByDateRange()">⚠️ ยืนยันล้างข้อมูล</button>
                                     </div>
                                 </div>
                             </div>
                         </div>
                     </div>
+                    </div>
 
                     <div id="settings-pane-pos" class="settings-subpane active">
+
                     <!-- 🌟 [เพิ่มใหม่] การ์ดตั้งค่าระบบ POS ใหม่ (เฉพาะ 5 ฟีเจอร์ที่ยังไม่มีในระบบเดิม) -->
                     <div class="admin-card" id="pos-new-settings-card" style="border-top: 4px solid var(--pos-navy);">
 
@@ -4476,11 +4512,12 @@ let weeklyData = weekKeys.map(k => weekMap[k]);
                     Swal.fire({ title: `ยินดีต้อนรับคุณ ${nameVal}`, text: 'กำลังใช้งานในโหมดทดสอบ (ไม่เชื่อมฐานข้อมูล)', icon: 'success', timer: 1600, showConfirmButton: false, toast: true, position: 'top-end' });
                 };
 
-                window.verifyAdmin = function() {
+                 window.verifyAdmin = function() {
                     if (!pwdInput.value.trim()) return Swal.fire('โหมดทดสอบ', 'ใส่รหัสผ่านอะไรก็ได้เพื่อเข้าดูหน้า Admin ค่ะ', 'info');
                     loginModal.style.display = 'none';
                     posSection.style.display = 'none';
                     adminSection.style.display = 'flex';
+                    document.body.classList.add('in-admin');
                     renderSandboxAdminMock();
                     Swal.fire({ title: 'เข้าสู่หน้า Admin (โหมดทดสอบ)', icon: 'success', timer: 1000, showConfirmButton: false });
                 };
@@ -4488,6 +4525,7 @@ let weeklyData = weekKeys.map(k => weekMap[k]);
                 window.exitAdmin = function() {
                     adminSection.style.display = 'none';
                     posSection.style.display = 'flex';
+                    document.body.classList.remove('in-admin');
                     applyPosViewLayout();
                     renderDualPOS();
                     focusCurrentPosInput();
